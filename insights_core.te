@@ -420,6 +420,20 @@ optional_policy(`
     sssd_stream_connect(insights_core_t)
 ')
 
+# RHEL-279022: Allow insights_core_t subprocesses to access SSSD NSS socket
+# When insights-client spawns child processes (ls, tar, cpio, sshd, unsquashfs)
+# for NSS lookups, they inherit insights_core_t domain and need write access
+# to the SSSD NSS socket which may be labeled either sssd_var_lib_t or
+# sssd_var_run_t depending on system configuration.
+optional_policy(`
+    gen_require(`
+        type sssd_var_lib_t;
+        type sssd_var_run_t;
+    ')
+    allow insights_core_t sssd_var_lib_t:sock_file write;
+    allow insights_core_t sssd_var_run_t:sock_file write;
+')
+
 optional_policy(`
     sysnet_domtrans_ifconfig(insights_core_t)
 ')
