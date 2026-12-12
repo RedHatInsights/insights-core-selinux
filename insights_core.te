@@ -416,8 +416,12 @@ optional_policy(`
     ssh_exec_sshd(insights_core_t)
 ')
 
+# RHEL-279022: insights-client subprocesses (ls, tar, cpio, sshd, unsquashfs)
+# need SSSD NSS socket access when it's labeled sssd_var_run_t, not just
+# sssd_var_lib_t (covered by sssd_stream_connect alone).
 optional_policy(`
     sssd_stream_connect(insights_core_t)
+    sssd_run_stream_connect(insights_core_t)
 ')
 
 optional_policy(`
