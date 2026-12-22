@@ -248,3 +248,24 @@ ifndef(`anaconda_exec_install',`
         can_exec($1, install_exec_t)
     ')
 ')
+
+########################################
+## <summary>
+##     Allow nosuid_transition from systemd into the domain.
+##     Fallback until RHEL 9 selinux-policy provides this interface.
+## </summary>
+## <param name="domain">
+## <summary>
+##     Domain allowed access.
+## </summary>
+## </param>
+#
+ifndef(`init_nosuid_domain',`
+    interface(`init_nosuid_domain',`
+        gen_require(`
+            type init_t;
+        ')
+
+        allow init_t $1:process2 nosuid_transition;
+    ')
+')

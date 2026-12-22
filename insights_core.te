@@ -468,8 +468,14 @@ type third_party_crowdstrike_t;
 type third_party_crowdstrike_exec_t;
 init_daemon_domain(third_party_crowdstrike_t, third_party_crowdstrike_exec_t)
 
+# RHEL-185505: nosuid-mounted /opt suppresses the init_t transition
+init_nosuid_domain(third_party_crowdstrike_t)
+
 optional_policy(`
     unconfined_domain(third_party_crowdstrike_t)
 ')
 
 domtrans_pattern(insights_core_t, third_party_crowdstrike_exec_t, third_party_crowdstrike_t)
+
+# RHEL-185505: nosuid-mounted /opt suppresses the insights_core_t transition
+allow insights_core_t third_party_crowdstrike_t:process2 nosuid_transition;
